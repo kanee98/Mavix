@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Manrope, Outfit } from 'next/font/google';
-import './globals.css';
+import '../globals.css';
 import { GSAPInit } from '@/components/GSAPInit';
 import { CursorGlow } from '@/components/ui/CursorGlow';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
@@ -21,9 +21,10 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://mavix.lk'),
   title: 'Mavix | Marvelous Infinite Experience - Digital Marketing Agency Sri Lanka',
   description:
-    'Mavix is Sri Lanka\'s digital marketing agency delivering AI-driven performance marketing, branding, SEO, and web development. Based in Sri Lanka. Marvelous Infinite Experience.',
+    "Mavix is Sri Lanka's digital marketing agency delivering AI-driven performance marketing, branding, SEO, and web development. Based in Sri Lanka. Marvelous Infinite Experience.",
   keywords: [
     'digital marketing Sri Lanka',
     'performance marketing',
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Mavix | Marvelous Infinite Experience - Sri Lanka',
-    description: 'Sri Lanka\'s cutting-edge digital marketing agency. AI-driven strategies.',
+    description: "Sri Lanka's cutting-edge digital marketing agency. AI-driven strategies.",
+    images: [{ url: '/images/logo.jpg', width: 321, height: 320, alt: 'Mavix Digital Marketing' }],
   },
   icons: {
     icon: [
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
   manifest: '/favicon/site.webmanifest',
 };
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -66,4 +68,3 @@ export default function RootLayout({
     </html>
   );
 }
-

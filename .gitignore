@@ -34,3 +34,6 @@ yarn-error.log*
 
 # Environment variables
 .env
+
+# Runtime saved invitation config
+data/

@@ -1,0 +1,517 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #070b14;
+  --bg-navy: #0f172a;
+  --accent-cyan: #00d4ff;
+  --accent-blue: #0088ff;
+  --accent-purple: #7b2ff7;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body.invite-root {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-deep);
+    color: #f8fafc;
+    font-family: var(--font-invite-sans), var(--font-invite-body), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid rgba(0, 212, 255, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Ambient Mesh Gradient Backdrop */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(0, 212, 255, 0.11) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(123, 47, 247, 0.14) 0%, transparent 48%),
+      radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9) 0%, #070b14 100%);
+    pointer-events: none;
+  }
+
+  /* Subtle diagonal luxury sheen lines */
+  .diagonal-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 2px,
+      transparent 2px,
+      transparent 38px
+    );
+    pointer-events: none;
+  }
+
+  /* Canvas layers */
+  .ambient-canvas,
+  .confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .ambient-canvas {
+    z-index: 1;
+  }
+  .confetti-canvas {
+    z-index: 60;
+  }
+
+  /* Stage visibility & smooth transitions */
+  .stage {
+    position: relative;
+    z-index: 10;
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Full-screen fixed overlay for Stage 2 Cinematic Brand Intro */
+  .stage-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 30;
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stage-hidden {
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    transform: scale(0.97);
+    visibility: hidden;
+  }
+
+  .stage-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    visibility: visible;
+  }
+
+  /* Stage 1: 3D Tilt Sealed Card */
+  .tilt-wrapper {
+    perspective: 1200px;
+  }
+
+  .sealed-card {
+    position: relative;
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.9) 0%, rgba(7, 11, 20, 0.97) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.24);
+    box-shadow:
+      0 25px 60px -15px rgba(0, 0, 0, 0.82),
+      0 0 42px -10px rgba(0, 212, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    transform-style: preserve-3d;
+    transition:
+      transform 0.18s ease-out,
+      box-shadow 0.4s ease;
+  }
+
+  .sealed-card:hover {
+    box-shadow:
+      0 30px 70px -15px rgba(0, 0, 0, 0.88),
+      0 0 58px -8px rgba(123, 47, 247, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  /* Interactive pointer sheen inside sealed card */
+  .pointer-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .sealed-card:hover .pointer-sheen {
+    opacity: 1;
+  }
+
+  /* Animated light sweep on card open */
+  .light-sweep {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(0, 212, 255, 0.3) 45%,
+      rgba(123, 47, 247, 0.35) 55%,
+      transparent 80%
+    );
+    transform: translateX(-140%);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .sealed-card.opening .light-sweep {
+    animation: sweepAcross 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .sealed-card.opening {
+    animation: cardUnfold 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Pulsing Mavix Seal */
+  .seal-ring {
+    position: relative;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 30% 30%,
+      rgba(0, 212, 255, 0.16),
+      rgba(123, 47, 247, 0.16),
+      rgba(7, 11, 20, 0.95)
+    );
+    border: 1.5px solid rgba(0, 212, 255, 0.45);
+    box-shadow:
+      0 0 28px rgba(0, 212, 255, 0.22),
+      inset 0 0 18px rgba(123, 47, 247, 0.2);
+  }
+
+  .seal-ring::before,
+  .seal-ring::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    animation: pulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .seal-ring::after {
+    border-color: rgba(123, 47, 247, 0.35);
+    animation-delay: 1.3s;
+  }
+
+  /* Primary Glowing Button */
+  .btn-glow {
+    position: relative;
+    background: linear-gradient(135deg, #00d4ff 0%, #0088ff 50%, #7b2ff7 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+    box-shadow:
+      0 8px 28px -6px rgba(0, 136, 255, 0.55),
+      0 0 18px -4px rgba(123, 47, 247, 0.45);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 34px -6px rgba(0, 212, 255, 0.65),
+      0 0 26px -2px rgba(123, 47, 247, 0.55);
+  }
+
+  .btn-glow:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Stage 2: Cinematic Intro Beats */
+  .intro-beat {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    filter: blur(8px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .intro-beat.beat-in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+
+  .intro-beat.beat-out {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.03);
+    filter: blur(6px);
+  }
+
+  .intro-wordmark {
+    letter-spacing: 0.12em;
+    transition: letter-spacing 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .beat-in .intro-wordmark {
+    letter-spacing: 0.42em;
+  }
+
+  /* GPU-accelerated Stage 2 Progress Bar */
+  .intro-progress-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: introProgressFill 7.2s linear forwards;
+  }
+
+  /* Animated light trails in Stage 2 */
+  .light-trail {
+    position: absolute;
+    height: 1.5px;
+    width: 45vw;
+    background: linear-gradient(90deg, transparent, #00d4ff, #7b2ff7, transparent);
+    opacity: 0.55;
+    filter: blur(0.5px);
+    animation: trailMove 3.2s linear infinite;
+  }
+
+  /* Stage 3: Official Invitation Card */
+  .invite-card {
+    position: relative;
+    background: linear-gradient(165deg, #11192c 0%, #0b1120 55%, #070b14 100%);
+    border: 1px solid rgba(0, 212, 255, 0.18);
+    box-shadow:
+      0 30px 80px -20px rgba(0, 0, 0, 0.85),
+      0 0 60px -20px rgba(0, 136, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .invite-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.09), transparent 48%),
+      radial-gradient(circle at 50% 100%, rgba(123, 47, 247, 0.11), transparent 48%);
+    pointer-events: none;
+  }
+
+  /* Staggered reveal inside Stage 3 */
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stage-active .reveal-item {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-1 {
+    transition-delay: 0.1s;
+  }
+  .delay-2 {
+    transition-delay: 0.22s;
+  }
+  .delay-3 {
+    transition-delay: 0.34s;
+  }
+  .delay-4 {
+    transition-delay: 0.46s;
+  }
+  .delay-5 {
+    transition-delay: 0.58s;
+  }
+  .delay-6 {
+    transition-delay: 0.7s;
+  }
+
+  /* Highlighted Details Frame */
+  .details-frame {
+    position: relative;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(123, 47, 247, 0.07) 100%);
+    border-top: 1px solid rgba(0, 212, 255, 0.35);
+    border-bottom: 1px solid rgba(123, 47, 247, 0.4);
+    box-shadow: inset 0 0 30px rgba(0, 136, 255, 0.06);
+  }
+
+  .details-frame::before,
+  .details-frame::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00d4ff, #7b2ff7, transparent);
+  }
+  .details-frame::before {
+    top: -1px;
+  }
+  .details-frame::after {
+    bottom: -1px;
+  }
+
+  /* Action Buttons */
+  .btn-glass {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.25s ease;
+  }
+
+  .btn-glass:hover {
+    border-color: rgba(0, 212, 255, 0.5);
+    background: rgba(15, 23, 42, 0.92);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px -8px rgba(0, 212, 255, 0.28);
+  }
+
+  .btn-confirmed {
+    background: linear-gradient(
+      135deg,
+      rgba(16, 185, 129, 0.22),
+      rgba(0, 212, 255, 0.2)
+    ) !important;
+    border: 1px solid rgba(52, 211, 153, 0.55) !important;
+    color: #6ee7b7 !important;
+    box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.35) !important;
+    animation: none !important;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    z-index: 80;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sweepAcross {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes cardUnfold {
+  0% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04) rotateX(8deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.12) rotateX(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes trailMove {
+  0% {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+@keyframes introProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Clean Print Support */
+@media print {
+  .ambient-canvas,
+  .confetti-canvas,
+  .no-print {
+    display: none !important;
+  }
+
+  body.invite-root {
+    background: #070b14 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

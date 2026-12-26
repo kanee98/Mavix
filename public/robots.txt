@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /exclusivecircle
 
 Sitemap: https://mavix.lk/sitemap.xml

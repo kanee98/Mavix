@@ -45,6 +45,9 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
+        'invite-sans': ['var(--font-invite-sans)', 'var(--font-invite-body)', 'system-ui', 'sans-serif'],
+        'invite-body': ['var(--font-invite-body)', 'system-ui', 'sans-serif'],
+        'invite-serif': ['var(--font-invite-serif)', 'Georgia', 'serif'],
       },
       boxShadow: {
         glow: '0 0 40px -10px rgba(139, 92, 246, 0.4)',
