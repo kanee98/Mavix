@@ -1,24 +1,28 @@
-import type { Metadata } from 'next';
-import { Manrope, Outfit } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import '../globals.css';
 import { GSAPInit } from '@/components/GSAPInit';
-import { CursorGlow } from '@/components/ui/CursorGlow';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { AppFooter } from '@/components/AppFooter';
-import { PageLoader } from '@/components/PageLoader';
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const outfit = Outfit({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['600', '700', '800', '900'],
+  weight: ['500', '600', '700', '800'],
   variable: '--font-heading',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  themeColor: '#FAFAFE',
+  colorScheme: 'light',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mavix.lk'),
@@ -56,12 +60,10 @@ export default function SiteLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${manrope.variable} ${outfit.variable} font-sans min-h-screen flex flex-col`}>
+    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
+      <body className="min-h-screen flex flex-col bg-[#FAFAFE] text-[#140A32] antialiased">
         <GSAPInit />
-        <PageLoader />
         <ScrollProgress />
-        <CursorGlow />
         {children}
         <AppFooter />
       </body>

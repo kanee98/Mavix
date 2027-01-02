@@ -29,7 +29,7 @@ export function ScrollProgress() {
   return (
     <div
       ref={barRef}
-      className="fixed top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 via-cyan-500 to-blue-500 z-[100] origin-left"
+      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#10C0FF] via-[#1090FF] to-[#7020D0] z-[100] origin-left"
       style={{ transform: 'scaleX(0)' }}
       aria-hidden="true"
     />
