@@ -1,8 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 
 type Props = {
   children: React.ReactNode;
@@ -45,7 +44,7 @@ export function MagneticButton({
         target.removeEventListener('mouseleave', onLeave);
       };
     },
-    { scope: el, dependencies: [strength] }
+    [strength]
   );
 
   return (

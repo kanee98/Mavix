@@ -3,9 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 
 const heroStats = [
@@ -31,28 +29,25 @@ export function HeroSection() {
   const panelRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.fromTo(logoRef.current, { scale: 0.75, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.75 })
-        .fromTo(eyebrowRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55 }, '-=0.35')
-        .fromTo(titleRef.current?.querySelectorAll('.hero-word') || [], { y: 80, opacity: 0, rotateX: 18 }, { y: 0, opacity: 1, rotateX: 0, duration: 0.75, stagger: 0.07 }, '-=0.2')
-        .fromTo(copyRef.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65 }, '-=0.25')
-        .fromTo(ctaRef.current, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55 }, '-=0.25')
-        .fromTo(panelRef.current, { opacity: 0, x: 50, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.8 }, '-=0.65');
+  useGSAP(() => {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.fromTo(logoRef.current, { scale: 0.75, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.75 })
+      .fromTo(eyebrowRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55 }, '-=0.35')
+      .fromTo(titleRef.current?.querySelectorAll('.hero-word') || [], { y: 80, opacity: 0, rotateX: 18 }, { y: 0, opacity: 1, rotateX: 0, duration: 0.75, stagger: 0.07 }, '-=0.2')
+      .fromTo(copyRef.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65 }, '-=0.25')
+      .fromTo(ctaRef.current, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55 }, '-=0.25')
+      .fromTo(panelRef.current, { opacity: 0, x: 50, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.8 }, '-=0.65');
 
-      if (sectionRef.current && parallaxRef.current) {
-        ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-          onUpdate: (self) => gsap.set(parallaxRef.current, { y: self.progress * 140 }),
-        });
-      }
-    },
-    { scope: sectionRef }
-  );
+    if (sectionRef.current && parallaxRef.current) {
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1,
+        onUpdate: (self) => gsap.set(parallaxRef.current, { y: self.progress * 140 }),
+      });
+    }
+  });
 
   return (
     <section

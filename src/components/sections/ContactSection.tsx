@@ -1,8 +1,7 @@
 'use client';
 
 import { FormEvent, useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 
 const fields = [
@@ -19,21 +18,18 @@ export function ContactSection() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
 
-  useGSAP(
-    () => {
-      const items = ref.current?.querySelectorAll('.contact-reveal');
-      if (!items?.length) return;
-      gsap.fromTo(items, { opacity: 0, y: 40 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
-      });
-    },
-    { scope: ref }
-  );
+  useGSAP(() => {
+    const items = ref.current?.querySelectorAll('.contact-reveal');
+    if (!items?.length) return;
+    gsap.fromTo(items, { opacity: 0, y: 40 }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      stagger: 0.08,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
+    });
+  });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

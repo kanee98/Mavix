@@ -1,12 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import '@/lib/gsap';
 
 export function GSAPInit() {
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-  }, []);
   return null;
 }

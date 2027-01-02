@@ -1,17 +1,15 @@
 'use client';
 
 import { useRef, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
 
 export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!barRef.current) return;
-    gsap.registerPlugin(ScrollTrigger);
 
-    ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: document.body,
       start: 0,
       end: 'max',
@@ -24,6 +22,8 @@ export function ScrollProgress() {
         });
       },
     });
+
+    return () => st.kill();
   }, []);
 
   return (

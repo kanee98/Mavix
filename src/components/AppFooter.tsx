@@ -52,7 +52,7 @@ export function AppFooter() {
           </div>
         </div>
         <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-sm text-slate-500 sm:flex-row">
-          <p>&copy; {year} Mavix Digital Marketing, Sri Lanka. All rights reserved.</p>
+          <p>&copy; <span suppressHydrationWarning>{year}</span> Mavix Digital Marketing, Sri Lanka. All rights reserved.</p>
           <p>Designed and built by <Link href="https://fusionlabz.lk" target="_blank" className="text-cyan-200 hover:text-cyan-100">FusionLabz.lk</Link></p>
         </div>
       </div>

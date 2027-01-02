@@ -1,8 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 
 type Props = {
   children: React.ReactNode;
@@ -51,7 +50,7 @@ export function TiltCard({
         card.removeEventListener('mouseleave', onLeave);
       };
     },
-    { scope: cardRef, dependencies: [maxRotation] }
+    [maxRotation]
   );
 
   return (

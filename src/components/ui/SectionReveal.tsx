@@ -1,9 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
 type Props = {
   children: React.ReactNode;
@@ -50,7 +48,7 @@ export function SectionReveal({
         onEnterBack: () => animation.play(),
       });
     },
-    { scope: container, dependencies: [stagger, delay, y] }
+    [stagger, delay, y]
   );
 
   return (

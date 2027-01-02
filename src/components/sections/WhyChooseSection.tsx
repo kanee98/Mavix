@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
 const stats = [
   { value: 55, suffix: '+', label: 'Projects Completed', note: 'Web, branding, and campaigns' },
@@ -30,24 +28,21 @@ export function WhyChooseSection() {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
 
-  useGSAP(
-    () => {
-      const st = ScrollTrigger.create({ trigger: ref.current, start: 'top 75%', onEnter: () => setInView(true) });
-      const items = ref.current?.querySelectorAll('.why-reveal');
-      if (items?.length) {
-        gsap.fromTo(items, { opacity: 0, y: 40 }, {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
-        });
-      }
-      return () => st.kill();
-    },
-    { scope: ref }
-  );
+  useGSAP(() => {
+    const st = ScrollTrigger.create({ trigger: ref.current, start: 'top 75%', onEnter: () => setInView(true) });
+    const items = ref.current?.querySelectorAll('.why-reveal');
+    if (items?.length) {
+      gsap.fromTo(items, { opacity: 0, y: 40 }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
+      });
+    }
+    return () => st.kill();
+  });
 
   return (
     <section id="why-us" ref={ref} className="relative overflow-hidden py-28 tech-grid noise" aria-labelledby="why-heading">

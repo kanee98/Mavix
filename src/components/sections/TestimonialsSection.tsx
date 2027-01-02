@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 
 const testimonials = [
   {
@@ -33,21 +32,18 @@ export function TestimonialsSection() {
   const quoteRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  useGSAP(
-    () => {
-      const items = ref.current?.querySelectorAll('.testimonial-reveal');
-      if (!items?.length) return;
-      gsap.fromTo(items, { opacity: 0, y: 42 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        stagger: 0.09,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
-      });
-    },
-    { scope: ref }
-  );
+  useGSAP(() => {
+    const items = ref.current?.querySelectorAll('.testimonial-reveal');
+    if (!items?.length) return;
+    gsap.fromTo(items, { opacity: 0, y: 42 }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      stagger: 0.09,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
+    });
+  });
 
   useEffect(() => {
     const timer = window.setInterval(() => setActive((prev) => (prev + 1) % testimonials.length), 5200);

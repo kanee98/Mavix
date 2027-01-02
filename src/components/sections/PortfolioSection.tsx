@@ -2,8 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { TiltCard } from '@/components/ui/TiltCard';
 
 const projects = [
@@ -15,21 +14,18 @@ const projects = [
 export function PortfolioSection() {
   const ref = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const items = ref.current?.querySelectorAll('.work-reveal');
-      if (!items?.length) return;
-      gsap.fromTo(items, { opacity: 0, y: 44 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
-      });
-    },
-    { scope: ref }
-  );
+  useGSAP(() => {
+    const items = ref.current?.querySelectorAll('.work-reveal');
+    if (!items?.length) return;
+    gsap.fromTo(items, { opacity: 0, y: 44 }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.75,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
+    });
+  });
 
   return (
     <section id="portfolio" ref={ref} className="relative overflow-hidden py-28" aria-labelledby="portfolio-heading">

@@ -1,8 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { TiltCard } from '@/components/ui/TiltCard';
 
 const cards = [
@@ -26,21 +25,18 @@ const cards = [
 export function AboutSection() {
   const ref = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const items = ref.current?.querySelectorAll('.reveal-item');
-      if (!items?.length) return;
-      gsap.fromTo(items, { opacity: 0, y: 48 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
-      });
-    },
-    { scope: ref }
-  );
+  useGSAP(() => {
+    const items = ref.current?.querySelectorAll('.reveal-item');
+    if (!items?.length) return;
+    gsap.fromTo(items, { opacity: 0, y: 48 }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' },
+    });
+  });
 
   return (
     <section id="about" ref={ref} className="relative overflow-hidden py-28 tech-grid noise" aria-labelledby="about-heading">
